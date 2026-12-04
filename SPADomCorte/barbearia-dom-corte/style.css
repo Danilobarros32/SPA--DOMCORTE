@@ -1,0 +1,211 @@
+/* ===== Cores do site ===== */
+:root {
+    --preto: #0d0d0d;
+    --cinza-escuro: #1a1a1a;
+    --cinza-borda: #2a2a2a;
+    --cinza-texto: #b3b3b3;
+    --dourado: #c9a227;
+    --dourado-claro: #e0b83a;
+    --branco: #f2f2f2;
+}
+
+/* ===== Estilos gerais ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* rolagem suave ao clicar no menu */
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--preto);
+    color: var(--branco);
+    line-height: 1.6;
+}
+
+/* ===== Cabeçalho ===== */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--cinza-escuro);
+    border-bottom: 2px solid var(--dourado);
+}
+
+.logo {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--dourado);
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--dourado);
+}
+
+/* ===== Apresentação ===== */
+.apresentacao {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, var(--cinza-escuro), var(--preto));
+}
+
+.apresentacao h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.apresentacao p {
+    font-size: 1.2rem;
+    color: var(--cinza-texto);
+}
+
+/* ===== Serviços ===== */
+.servicos {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.titulo-secao {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--dourado);
+    margin-bottom: 40px;
+}
+
+/* Grade dos cards: 3 colunas no computador */
+.lista-servicos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* ===== Card de serviço ===== */
+.card-servico {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background-color: var(--cinza-escuro);
+    border: 1px solid var(--cinza-borda);
+    border-top: 3px solid var(--dourado);
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-servico:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(201, 162, 39, 0.2);
+}
+
+.nome-servico {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.descricao-servico {
+    flex-grow: 1; /* empurra o preço e o botão para o final do card */
+    color: var(--cinza-texto);
+    margin-bottom: 20px;
+}
+
+.preco-servico {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--dourado);
+    margin-bottom: 15px;
+}
+
+.botao-agendar {
+    padding: 12px;
+    background-color: var(--dourado);
+    color: var(--preto);
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.botao-agendar:hover {
+    background-color: var(--dourado-claro);
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: var(--cinza-escuro);
+    border-top: 2px solid var(--dourado);
+}
+
+.rodape h2 {
+    color: var(--dourado);
+    margin-bottom: 15px;
+}
+
+.rodape p {
+    color: var(--cinza-texto);
+    margin-bottom: 8px;
+}
+
+.rodape strong {
+    color: var(--branco);
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* ===== Tablet: 2 colunas ===== */
+@media (max-width: 992px) {
+    .lista-servicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===== Celular: 1 coluna ===== */
+@media (max-width: 600px) {
+    .cabecalho {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 20px;
+    }
+
+    .apresentacao {
+        padding: 60px 20px;
+    }
+
+    .apresentacao h2 {
+        font-size: 1.8rem;
+    }
+
+    .servicos {
+        padding: 40px 20px;
+    }
+
+    .lista-servicos {
+        grid-template-columns: 1fr;
+    }
+}
